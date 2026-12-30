@@ -257,7 +257,7 @@ class AS726x:
             return
         self._conversion_mode = val
         state = self._virtual_read(_AS726X_CONTROL_SETUP)
-        state &= ~(val << 2)
+        state &= ~(0x3 << 2)
         self._virtual_write(_AS726X_CONTROL_SETUP, state | (val << 2))
 
     @property
