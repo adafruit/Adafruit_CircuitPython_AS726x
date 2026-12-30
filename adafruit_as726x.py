@@ -596,5 +596,4 @@ class AS726x_UART(AS726x):
             self._uart_xfer(f"ATLED1={LED_DRV}")
             self._uart_xfer(f"ATLEDC={ICL_DRV << 4 | ICL_IND}")
         elif addr == _AS726X_INT_T:
-            value = int(value / 2.8)
             self._uart_xfer(f"ATINTTIME={value}")
